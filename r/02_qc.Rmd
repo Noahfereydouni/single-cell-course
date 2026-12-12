@@ -1,0 +1,54 @@
+---
+title: "Lesson 2. Quality control"
+output: github_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(fig.width = 8, fig.height = 3.5, dpi = 110, message = FALSE, warning = FALSE)
+```
+
+**Goal:** remove barcodes that are not good single cells.
+
+Three numbers per cell do most of the work: genes detected (`nFeature_RNA`), total UMIs (`nCount_RNA`) and the percent of UMIs on mitochondrial genes. Damaged cells lose cytoplasmic RNA but keep their mitochondria, so their mitochondrial share goes up. Very high gene counts can mean two cells in one droplet. Look at the distributions first, then decide.
+
+```{r}
+library(Seurat)
+library(ggplot2)
+library(patchwork)
+out_dir <- "../data/processed"
+pbmc <- readRDS(file.path(out_dir, "r01_loaded.rds"))
+pbmc[["percent.mt"]] <- PercentageFeatureSet(pbmc, pattern = "^MT-")
+summary(pbmc@meta.data[, c("nFeature_RNA", "nCount_RNA", "percent.mt")])
+```
+
+## 2.1 Look at the distributions
+
+```{r}
+VlnPlot(pbmc, features = c("nFeature_RNA", "nCount_RNA", "percent.mt"), ncol = 3, pt.size = 0.1)
+```
+
+```{r}
+FeatureScatter(pbmc, "nCount_RNA", "nFeature_RNA") + FeatureScatter(pbmc, "nCount_RNA", "percent.mt")
+```
+
+The depositors already removed barcodes below about 480 genes, so there is no tail of empty droplets here; in your own raw data there will be. The mitochondrial share is low, as expected for PBMCs.
+
+## 2.2 Choose thresholds and filter
+
+Cells with 500 to 2,500 genes and under 10 % mitochondrial UMIs; genes seen in at least 3 cells.
+
+```{r}
+keep <- pbmc$nFeature_RNA >= 500 & pbmc$nFeature_RNA <= 2500 & pbmc$percent.mt < 10
+cat("cells kept:", sum(keep), "of", ncol(pbmc), "\n")
+pbmc <- subset(pbmc, cells = colnames(pbmc)[keep])
+genes_keep <- rownames(pbmc)[Matrix::rowSums(GetAssayData(pbmc, layer = "counts") > 0) >= 3]
+pbmc <- subset(pbmc, features = genes_keep)
+dim(pbmc)
+saveRDS(pbmc, file.path(out_dir, "r02_qc.rds"))
+```
+
+## Exercises
+
+1. Plot `percent.mt` against `nFeature_RNA`. Do the cells with a high mitochondrial share have few genes?
+2. A fixed upper cut on genes is a crude doublet filter. Try `scDblFinder` and compare the cells it flags with the cells above 2,500 genes.
+3. Add the share of ribosomal genes (`^RP[SL]`) and look at its distribution.

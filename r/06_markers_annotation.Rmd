@@ -1,0 +1,91 @@
+---
+title: "Lesson 6. Marker genes and cell type annotation"
+output: github_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(fig.width = 10, fig.height = 4.5, dpi = 110, message = FALSE, warning = FALSE)
+```
+
+**Goal:** give each cluster a name you can defend. Find marker genes, compare them with known markers, write the label down with its evidence, and check it against an independent measurement: the same cells have surface protein counts (CITE-seq).
+
+```{r}
+library(Seurat)
+library(ggplot2)
+library(dplyr)
+data_dir <- "../data"
+out_dir <- file.path(data_dir, "processed")
+pbmc <- readRDS(file.path(out_dir, "r05_clustered.rds"))
+```
+
+## 6.1 Marker genes per cluster
+
+`FindAllMarkers` runs a Wilcoxon test of each cluster against the rest (fast with the `presto` package installed).
+
+```{r}
+markers <- FindAllMarkers(pbmc, only.pos = TRUE, min.pct = 0.25, logfc.threshold = 0.5, verbose = FALSE)
+markers %>% group_by(cluster) %>% slice_max(avg_log2FC, n = 6) %>%
+  summarise(top_genes = paste(gene, collapse = ", ")) %>% knitr::kable()
+```
+
+## 6.2 Known PBMC markers
+
+```{r}
+known <- c("CD3D", "IL7R", "CCR7", "SELL", "S100A4", "CD8A", "CD8B", "GZMK", "CCL5",
+           "GNLY", "NKG7", "MS4A1", "CD79A", "CD14", "LYZ", "FCGR3A", "MS4A7",
+           "FCER1A", "LILRA4", "PPBP")
+DotPlot(pbmc, features = known) + RotatedAxis()
+```
+
+## 6.3 Write the labels down, with the evidence
+
+Seurat (Louvain) splits the cells a little differently from Scanpy (Leiden) in the Python version. Here the plasmacytoid dendritic cells get their own cluster, and a small cluster stands out by cell cycle genes (`MKI67`, `TYMS`, `TK1`) together with NK genes and the platelet genes `PPBP` and `GNG11`. These are most likely dividing NK and T cells mixed with a few platelet doublets. We name it for what we can see and leave it in. If your cluster numbers differ, edit this table to match the dot plot.
+
+| cluster | label | evidence |
+|---|---|---|
+| 0 | CD4 T naive | CD3D, IL7R, CCR7, SELL, low S100A4 |
+| 1 | CD14+ monocytes | LYZ, CD14, S100A4 |
+| 2 | NK cells | GNLY, NKG7, no CD3D |
+| 3 | CD4 T memory | CD3D, IL7R, S100A4 |
+| 4 | CD8 T effector memory | CD3D, CD8A, CCL5, GZMK |
+| 5 | B cells | MS4A1, CD79A |
+| 6 | CD8 T naive | CD8B, CCR7, SELL |
+| 7 | FCGR3A+ monocytes | FCGR3A, MS4A7 |
+| 8 | Dendritic cells | FCER1A, LYZ |
+| 9 | Cycling cells | MKI67, TYMS, TK1; also GNLY, NKG7 and PPBP |
+| 10 | Plasmacytoid DC | LILRA4, MZB1 |
+
+```{r, fig.width = 8, fig.height = 5}
+labels <- c("0" = "CD4 T naive", "1" = "CD14+ monocytes", "2" = "NK cells",
+            "3" = "CD4 T memory", "4" = "CD8 T effector memory", "5" = "B cells",
+            "6" = "CD8 T naive", "7" = "FCGR3A+ monocytes", "8" = "Dendritic cells",
+            "9" = "Cycling cells", "10" = "Plasmacytoid DC")
+pbmc$cell_type <- unname(labels[as.character(Idents(pbmc))])
+table(pbmc$cell_type)
+DimPlot(pbmc, group.by = "cell_type", label = TRUE, repel = TRUE, label.size = 3) + NoLegend()
+```
+
+## 6.4 Check the labels with surface protein
+
+We add the antibody counts as a second assay, normalise them with the centred log ratio (CLR, the usual choice for ADT data) and look at the protein each label predicts.
+
+```{r}
+adt <- read.csv(file.path(data_dir, "GSE100866_PBMC_vs_flow_10X-ADT_umi.csv.gz"), row.names = 1, check.names = FALSE)
+adt <- as.matrix(adt[, colnames(pbmc)])
+pbmc[["ADT"]] <- CreateAssayObject(counts = adt)
+pbmc <- NormalizeData(pbmc, assay = "ADT", normalization.method = "CLR", margin = 2)
+VlnPlot(pbmc, features = c("adt_CD3", "adt_CD19", "adt_CD14", "adt_CD8"), group.by = "cell_type",
+        ncol = 4, pt.size = 0) & theme(axis.text.x = element_text(size = 7))
+```
+
+T cell labels carry CD3 protein, B cells CD19, CD14+ monocytes CD14, and CD8 T cells CD8, so the RNA labels hold up.
+
+```{r}
+saveRDS(pbmc, file.path(out_dir, "r06_annotated.rds"))
+```
+
+## Exercises
+
+1. Which label has the highest CD16 protein (`adt_CD16`)? Does it agree with the RNA label?
+2. Subcluster the cycling cells. Do the dividing lymphocytes and the platelet doublets come apart?
+3. Try automatic annotation against a reference, for example with `SingleR` and the `celldex` Monaco reference. Where does it agree with this table?

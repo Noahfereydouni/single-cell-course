@@ -1,0 +1,66 @@
+# Single-cell RNA-seq: a hands-on course in Python and R
+
+A free, practical course on single-cell RNA-seq analysis. It takes one public 10x Genomics data set from the raw count table to annotated cell types and differential expression, in seven short lessons. Every lesson exists twice, once in Python with Scanpy and once in R with Seurat, so you can follow the language you use at work or compare the two side by side.
+
+I wrote it for students and researchers who know some biology and some coding but have not analysed single-cell data before. Each lesson explains why a step is done, not only how, and ends with exercises.
+
+![UMAP of PBMC cell types](figures/umap_cell_types.png)
+
+## The lessons
+
+| | Topic | Python (Scanpy) | R (Seurat) |
+|---|---|---|---|
+| 1 | Loading the data and keeping the human cells | [notebook](python/01_loading.ipynb) | [lesson](r/01_loading.md) |
+| 2 | Quality control | [notebook](python/02_qc.ipynb) | [lesson](r/02_qc.md) |
+| 3 | Normalisation | [notebook](python/03_normalisation.ipynb) | [lesson](r/03_normalisation.md) |
+| 4 | Variable genes and PCA | [notebook](python/04_hvg_pca.ipynb) | [lesson](r/04_hvg_pca.md) |
+| 5 | Neighbour graph, clustering and UMAP | [notebook](python/05_clustering_umap.ipynb) | [lesson](r/05_clustering_umap.md) |
+| 6 | Marker genes and cell type annotation, checked with surface protein | [notebook](python/06_markers_annotation.ipynb) | [lesson](r/06_markers_annotation.md) |
+| 7 | Differential expression and its limits | [notebook](python/07_differential_expression.ipynb) | [lesson](r/07_differential_expression.md) |
+
+All notebooks and lessons are saved with their outputs, so you can read them on GitHub without running anything. The `.py` files next to the notebooks are the same lessons as plain scripts, and the `.Rmd` files are the R sources of the rendered `.md` pages.
+
+## The data
+
+Human peripheral blood mononuclear cells (PBMCs) from the CITE-seq paper by Stoeckius et al., *Nature Methods* 14, 865 (2017), GEO accession [GSE100866](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE100866), sample "PBMC_vs_flow". About 8,000 barcodes were sequenced on the 10x Chromium together with a small spike of mouse cells, which gives us a real first problem to solve in Lesson 1. The same cells also have counts for 10 surface proteins, which Lesson 6 uses to check the RNA based cell type labels.
+
+The data are not stored in this repository. Download them (about 10 MB) with
+
+```bash
+python scripts/download_data.py
+```
+
+## Running it yourself
+
+**Python**
+
+```bash
+conda env create -f environment.yml
+conda activate sc-course
+cd python
+jupyter lab
+```
+
+**R** (R 4.3 or newer)
+
+```r
+install.packages(c("Seurat", "data.table", "ggplot2", "patchwork", "rmarkdown", "presto"))
+```
+
+Then open the `.Rmd` files in `r/` in RStudio and knit them, or run them chunk by chunk. Run the lessons in order: each one saves its result in `data/processed/` for the next.
+
+## Notes
+
+* Scanpy and Seurat make slightly different default choices (Leiden against Louvain clustering, different variable gene methods), so cluster numbers and exact counts differ between the two versions. The biology does not.
+* The cell type labels in Lesson 6 are written down with the evidence for each, and checked against protein. If your cluster numbers come out in a different order, the lesson shows how to fix the label table.
+* Lesson 7 compares cells within one donor. It explains why that is fine for describing cell types but not for comparing patients and controls, where pseudobulk methods with donors as replicates are the right tool.
+
+## About
+
+Made by Noah Fereydouni, PhD in biology, with more than 15 years of research in academia and biotech, including single-cell and spatial genomics at Karolinska Institutet, and five years of application support and training in biotech. Questions and suggestions are welcome as GitHub issues.
+
+[Personal site](https://noahfereydouni.github.io) · [GitHub](https://github.com/Noahfereydouni) · [ORCID](https://orcid.org/0000-0002-1786-4337)
+
+## License
+
+Code and text: MIT. The data belong to their authors and are available from GEO under NCBI's terms.

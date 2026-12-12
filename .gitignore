@@ -1,0 +1,7 @@
+data/*.csv.gz
+data/processed/
+*.html
+.ipynb_checkpoints/
+.Rhistory
+.RData
+__pycache__/
