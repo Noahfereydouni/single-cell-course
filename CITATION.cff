@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this course in teaching or research, please cite it as below."
+title: "Single-cell RNA-seq: a hands-on course in Python and R"
+type: software
+authors:
+  - family-names: Fereydouni
+    given-names: Noah
+    orcid: "https://orcid.org/0000-0002-1786-4337"
+repository-code: "https://github.com/Noahfereydouni/single-cell-course"
+license: MIT
+date-released: 2026-12-15
+keywords:
+  - single-cell RNA-seq
+  - Seurat
+  - Scanpy
+  - bioinformatics
+  - course
