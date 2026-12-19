@@ -10,6 +10,23 @@
 #
 # There is no universal cut-off. Look at the distributions first, then decide.
 
+
+# %% [markdown]
+# **Running this in Google Colab?** Run the next cell first. It downloads the course, installs Scanpy and prepares the data, which takes a few minutes the first time. On your own computer it does nothing, so you can skip it.
+
+# %%
+import sys
+if "google.colab" in sys.modules:
+    import os, subprocess
+    if not os.path.exists("/content/single-cell-course"):
+        subprocess.run(["git", "clone", "-q", "--depth", "1",
+                        "https://github.com/Noahfereydouni/single-cell-course",
+                        "/content/single-cell-course"], check=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q",
+                    "scanpy", "leidenalg", "python-igraph"], check=True)
+    os.chdir("/content/single-cell-course/python")
+    subprocess.run([sys.executable, "../scripts/colab_setup.py", "2"], check=True)
+
 # %%
 from pathlib import Path
 import scanpy as sc

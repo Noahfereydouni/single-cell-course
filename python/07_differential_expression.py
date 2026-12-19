@@ -9,6 +9,23 @@
 # donor and cell type (pseudobulk) and use DESeq2 or edgeR with donors as replicates. This data set has
 # a single donor, so we stay with the descriptive comparison.
 
+
+# %% [markdown]
+# **Running this in Google Colab?** Run the next cell first. It downloads the course, installs Scanpy and prepares the data, which takes a few minutes the first time. On your own computer it does nothing, so you can skip it.
+
+# %%
+import sys
+if "google.colab" in sys.modules:
+    import os, subprocess
+    if not os.path.exists("/content/single-cell-course"):
+        subprocess.run(["git", "clone", "-q", "--depth", "1",
+                        "https://github.com/Noahfereydouni/single-cell-course",
+                        "/content/single-cell-course"], check=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q",
+                    "scanpy", "leidenalg", "python-igraph"], check=True)
+    os.chdir("/content/single-cell-course/python")
+    subprocess.run([sys.executable, "../scripts/colab_setup.py", "7"], check=True)
+
 # %%
 from pathlib import Path
 import numpy as np

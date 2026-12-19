@@ -9,6 +9,23 @@
 # 3. write down the label and the evidence;
 # 4. check the labels against an independent measurement. Here we are lucky: the same cells have surface protein counts (CITE-seq), so we can check our RNA based labels with protein.
 
+
+# %% [markdown]
+# **Running this in Google Colab?** Run the next cell first. It downloads the course, installs Scanpy and prepares the data, which takes a few minutes the first time. On your own computer it does nothing, so you can skip it.
+
+# %%
+import sys
+if "google.colab" in sys.modules:
+    import os, subprocess
+    if not os.path.exists("/content/single-cell-course"):
+        subprocess.run(["git", "clone", "-q", "--depth", "1",
+                        "https://github.com/Noahfereydouni/single-cell-course",
+                        "/content/single-cell-course"], check=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q",
+                    "scanpy", "leidenalg", "python-igraph"], check=True)
+    os.chdir("/content/single-cell-course/python")
+    subprocess.run([sys.executable, "../scripts/colab_setup.py", "6"], check=True)
+
 # %%
 from pathlib import Path
 import numpy as np

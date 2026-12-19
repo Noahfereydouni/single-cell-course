@@ -18,15 +18,17 @@ If you cannot install anything yet, you can still read every lesson on GitHub wi
 
 ## The lessons
 
-| | Topic | Python (Scanpy) | R (Seurat) |
-|---|---|---|---|
-| 1 | Loading the data and keeping the human cells | [notebook](python/01_loading.ipynb) | [lesson](r/01_loading.md) |
-| 2 | Quality control | [notebook](python/02_qc.ipynb) | [lesson](r/02_qc.md) |
-| 3 | Normalisation | [notebook](python/03_normalisation.ipynb) | [lesson](r/03_normalisation.md) |
-| 4 | Variable genes and PCA | [notebook](python/04_hvg_pca.ipynb) | [lesson](r/04_hvg_pca.md) |
-| 5 | Neighbour graph, clustering and UMAP | [notebook](python/05_clustering_umap.ipynb) | [lesson](r/05_clustering_umap.md) |
-| 6 | Marker genes and cell type annotation, checked with surface protein | [notebook](python/06_markers_annotation.ipynb) | [lesson](r/06_markers_annotation.md) |
-| 7 | Differential expression and its limits | [notebook](python/07_differential_expression.ipynb) | [lesson](r/07_differential_expression.md) |
+| | Topic | Python (Scanpy) | R (Seurat) | Run in your browser |
+|---|---|---|---|---|
+| 1 | Loading the data and keeping the human cells | [notebook](python/01_loading.ipynb) | [lesson](r/01_loading.md) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Noahfereydouni/single-cell-course/blob/main/python/01_loading.ipynb) |
+| 2 | Quality control | [notebook](python/02_qc.ipynb) | [lesson](r/02_qc.md) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Noahfereydouni/single-cell-course/blob/main/python/02_qc.ipynb) |
+| 3 | Normalisation | [notebook](python/03_normalisation.ipynb) | [lesson](r/03_normalisation.md) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Noahfereydouni/single-cell-course/blob/main/python/03_normalisation.ipynb) |
+| 4 | Variable genes and PCA | [notebook](python/04_hvg_pca.ipynb) | [lesson](r/04_hvg_pca.md) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Noahfereydouni/single-cell-course/blob/main/python/04_hvg_pca.ipynb) |
+| 5 | Neighbour graph, clustering and UMAP | [notebook](python/05_clustering_umap.ipynb) | [lesson](r/05_clustering_umap.md) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Noahfereydouni/single-cell-course/blob/main/python/05_clustering_umap.ipynb) |
+| 6 | Marker genes and cell type annotation, checked with surface protein | [notebook](python/06_markers_annotation.ipynb) | [lesson](r/06_markers_annotation.md) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Noahfereydouni/single-cell-course/blob/main/python/06_markers_annotation.ipynb) |
+| 7 | Differential expression and its limits | [notebook](python/07_differential_expression.ipynb) | [lesson](r/07_differential_expression.md) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Noahfereydouni/single-cell-course/blob/main/python/07_differential_expression.ipynb) |
+
+**No installation needed:** the Colab buttons open a Python lesson in Google Colab, free with a Google account. Run the first code cell and it sets everything up, so you can start with any lesson.
 
 All notebooks and lessons are saved with their outputs, so you can read them on GitHub without running anything. The `.py` files next to the notebooks are the same lessons as plain scripts, and the `.Rmd` files are the R sources of the rendered `.md` pages.
 
@@ -41,6 +43,8 @@ python scripts/download_data.py
 ```
 
 ## Running it yourself
+
+The easiest way is the Colab buttons in the table above. To run the course on your own computer:
 
 **Python**
 
