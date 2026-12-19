@@ -6,6 +6,16 @@ I wrote it for students and researchers who know some biology and some coding bu
 
 ![UMAP of PBMC cell types](figures/umap_cell_types.png)
 
+## Before you start
+
+You do not need any experience with single-cell data. It helps to have:
+
+* **Biology:** an idea of what a gene, a cell type and gene expression are.
+* **Coding:** basic R or Python. If you can run a script, open a table and make a simple plot, you can follow the lessons. Every step is explained.
+* **A computer:** a normal laptop is enough. The data set is small (about 10 MB).
+
+If you cannot install anything yet, you can still read every lesson on GitHub with its outputs and come back to run it later.
+
 ## The lessons
 
 | | Topic | Python (Scanpy) | R (Seurat) |
@@ -60,6 +70,12 @@ Then open the `.Rmd` files in `r/` in RStudio and knit them, or run them chunk b
 Made by Noah Fereydouni, PhD in biology, with more than 15 years of research in academia and biotech, including single-cell and spatial genomics at Karolinska Institutet, and five years of application support and training in biotech. Questions and suggestions are welcome as GitHub issues.
 
 [Personal site](https://noahfereydouni.github.io) · [GitHub](https://github.com/Noahfereydouni) · [ORCID](https://orcid.org/0000-0002-1786-4337)
+
+## How to cite
+
+If you use the course in teaching or research, please cite it as:
+
+Fereydouni N. Single-cell RNA-seq: a hands-on course in Python and R. GitHub (2026). https://github.com/Noahfereydouni/single-cell-course
 
 ## License
 
