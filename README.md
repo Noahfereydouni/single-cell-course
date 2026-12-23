@@ -1,6 +1,6 @@
 # Single-cell RNA-seq: a hands-on course in Python and R
 
-A free, practical course on single-cell RNA-seq analysis. It takes one public 10x Genomics data set from the raw count table to annotated cell types and differential expression, in seven short lessons. Every lesson exists twice, once in Python with Scanpy and once in R with Seurat, so you can follow the language you use at work or compare the two side by side.
+A free, practical course on single-cell RNA-seq analysis. It takes one public 10x Genomics data set from the raw count table to annotated cell types and differential expression, in seven short lessons. An introduction, Lesson 0, explains how such a table is made in the lab. Lessons 1 to 7 exist twice, once in Python with Scanpy and once in R with Seurat, so you can follow the language you use at work or compare the two side by side.
 
 I wrote it for students and researchers who know some biology and some coding but have not analysed single-cell data before. Each lesson explains why a step is done, not only how, and ends with exercises.
 
@@ -20,6 +20,7 @@ If you cannot install anything yet, you can still read every lesson on GitHub wi
 
 | | Topic | Python (Scanpy) | R (Seurat) | Run in your browser |
 |---|---|---|---|---|
+| 0 | From living cell to count table: what happens in the lab | [read](lab/00_from_cell_to_counts.md) · [فارسی](lab/00_from_cell_to_counts.fa.md) | same page | nothing to run |
 | 1 | Loading the data and keeping the human cells | [notebook](python/01_loading.ipynb) | [lesson](r/01_loading.md) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Noahfereydouni/single-cell-course/blob/main/python/01_loading.ipynb) |
 | 2 | Quality control | [notebook](python/02_qc.ipynb) | [lesson](r/02_qc.md) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Noahfereydouni/single-cell-course/blob/main/python/02_qc.ipynb) |
 | 3 | Normalisation | [notebook](python/03_normalisation.ipynb) | [lesson](r/03_normalisation.md) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Noahfereydouni/single-cell-course/blob/main/python/03_normalisation.ipynb) |
