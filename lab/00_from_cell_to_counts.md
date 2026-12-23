@@ -125,7 +125,7 @@ cellranger count --id=sample1 \
 
 Open `web_summary.html` first. In the barcode rank plot, a steep drop separates cells from empty droplets. If there is no clear drop, there was a lot of free RNA or the cells were in poor condition.
 
-The result is a table with genes in rows, cells in columns and UMI counts inside. That is where [Lesson 1 in Python](../python/01_loading.ipynb) and [Lesson 1 in R](../r/01_loading.md) begin.
+The result is a table with genes in rows, cells in columns and UMI counts inside. The whole path on one illustrated page, analysis included, is in the [step by step guide](https://noahfereydouni.github.io/single-cell-guide.html?lang=en). The table is also where [Lesson 1 in Python](../python/01_loading.ipynb) and [Lesson 1 in R](../r/01_loading.md) begin.
 
 ## What you see in the data, and where it comes from
 
